@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soluciones B2B | PalletHub Jalisco</title>
+    <meta name="description" content="Soluciones B2B de tarimas nuevas, seminuevas, plásticas y recolección para empresas en Guadalajara y Jalisco. Abasto just-in-time con trazabilidad.">
+    <meta name="theme-color" content="#166534">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:title" content="Soluciones B2B | PalletHub Jalisco">
+    <meta property="og:description" content="Soluciones B2B de tarimas nuevas, seminuevas, plásticas y recolección para empresas en Guadalajara y Jalisco. Abasto just-in-time con trazabilidad.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:image" content="logo-pallethub.png">
+    <!-- Tipografía Corporativa Premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-green-light: #cce4c5; 
+            --brand-green-cta: #166534; 
+            --brand-orange: #ea580c;
+            --brand-orange-hover: #c2410c;
+            --brand-gray: #8d9394;          
+            --brand-gray-light: #f1f3f4;   
+            --brand-dark: #0c0d0e;        
+            --bg-neutral: #f8fafc;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --bg-accent-green: #edf2ee;
+            --footer-bg: #edf2ee; /* Fondo verdoso suave para el footer */
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: white; color: var(--brand-dark); }
+
+        /* 1. MENÚ DE NAVEGACIÓN SUPERIOR */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 5%;
+            background: white;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-area { 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            text-decoration: none; 
+            color: var(--brand-dark); 
+            font-weight: 800; 
+            font-size: 24px; 
+            letter-spacing: -0.5px;
+            flex-shrink: 0;
+        }
+
+        .logo-img { width: 42px; height: 42px; object-fit: contain; display: block; }
+
+        .menu-links { 
+            display: flex; 
+            list-style: none; 
+            gap: 8px; 
+            align-items: center; 
+        }
+
+        .menu-links a { 
+            text-decoration: none; 
+            color: var(--brand-dark); 
+            font-weight: 600; 
+            font-size: 0.9rem; 
+            padding: 8px 12px; 
+            border-radius: 6px; 
+            transition: all 0.2s ease;
+            white-space: nowrap; 
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .menu-links a:hover { background: #f1f5f9; }
+
+        .menu-links .btn-cotizador {
+            background-color: var(--brand-green-cta);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(22, 101, 52, 0.15);
+            margin-left: 6px;
+            white-space: nowrap;
+            line-height: 1;
+        }
+
+        .menu-links .btn-cotizador:hover { 
+            background-color: #14532d; 
+            transform: translateY(-1px); 
+        }
+
+        /* 2. HERO / BANNER PRINCIPAL (B2B) */
+        .b2b-hero {
+            padding: 60px 5%;
+            max-width: 1200px;
+            margin: 20px auto;
+            background: linear-gradient(rgba(255,255,255,0.15), rgba(255,255,255,0.15)), 
+                        url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=1200') no-repeat center center/cover;
+            height: 240px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 0 1000px rgba(0,0,0,0.05);
+        }
+
+        .b2b-hero-badge {
+            background-color: var(--brand-green-cta);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-size: 2rem;
+            font-weight: 800;
+            text-align: center;
+            letter-spacing: -0.5px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            max-width: 90%;
+        }
+
+        /* --- ARQUITECTURA DE PRESENTACIÓN (SPLIT 50/50) --- */
+        .split-intro-section {
+            max-width: 1200px;
+            margin: 60px auto 40px;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .split-content .intro-tag {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--brand-green-cta);
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        .split-content h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--brand-dark);
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .split-content .main-paragraph {
+            font-size: 1.05rem;
+            color: var(--brand-dark);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .split-content .sub-paragraph {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        .split-action-row {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .btn-split-cta {
+            background-color: var(--brand-orange);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.2s, transform 0.2s;
+            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+        }
+
+        .btn-split-cta:hover {
+            background-color: var(--brand-orange-hover);
+            transform: translateY(-1px);
+        }
+
+        .author-info {
+            display: flex;
+            flex-direction: column;
+        }
+        .author-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--brand-dark);
+        }
+        .author-title {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .split-visual {
+            position: relative;
+            width: 100%;
+        }
+
+        .image-container-wrapper {
+            position: relative;
+            border-radius: 16px;
+        }
+
+        .split-main-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 16px;
+            display: block;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+        }
+
+        .floating-badge-card {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background-color: var(--brand-green-cta); 
+            color: white;
+            padding: 24px 28px;
+            border-radius: 12px;
+            max-width: 240px;
+            box-shadow: 0 10px 25px rgba(22, 101, 52, 0.3);
+            z-index: 10;
+        }
+
+        .floating-badge-card .stat-number {
+            font-size: 2.6rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+        }
+
+        .floating-badge-card .stat-text {
+            font-size: 0.85rem;
+            line-height: 1.4;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .floating-badge-card .stat-indicators {
+            display: flex;
+            gap: 6px;
+        }
+
+        .floating-badge-card .indicator-dot {
+            height: 4px;
+            border-radius: 2px;
+            background-color: rgba(255,255,255,0.4);
+        }
+        .floating-badge-card .indicator-dot.w-long { width: 24px; background-color: white; }
+        .floating-badge-card .indicator-dot.w-short { width: 12px; }
+
+        /* 3. SECCIÓN PREMIUM DE SERVICIOS */
+        .services-premium-section {
+            max-width: 1200px;
+            margin: 60px auto 40px;
+            padding: 60px 4%;
+            width: 100%;
+            box-sizing: border-box;
+            background-color: var(--brand-green-cta);
+            border-radius: 24px;
+            color: white;
+        }
+
+        .services-premium-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 28px;
+            width: 100%;
+        }
+
+        .premium-card {
+            background: white; 
+            border-radius: 20px; 
+            padding: 32px; 
+            color: var(--brand-dark); 
+            display: grid; 
+            grid-template-rows: auto 1fr auto; 
+            gap: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .premium-card h3 {
+            font-size: 1.35rem; 
+            font-weight: 800; 
+            line-height: 1.3; 
+            color: var(--brand-dark);
+        }
+
+        .card-img-container {
+            position: relative; 
+            margin: 4px 0 0 0; 
+            border-radius: 12px; 
+            overflow: hidden;
+            height: 200px;
+        }
+
+        .card-img-container img {
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover;
+        }
+
+        .card-badge {
+            position: absolute; 
+            bottom: 12px; 
+            left: 12px; 
+            background: rgba(255,255,255,0.95); 
+            padding: 8px 14px; 
+            border-radius: 8px; 
+            font-size: 0.75rem; 
+            font-weight: 700; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08); 
+            border-left: 4px solid #84cc16;
+            color: var(--brand-dark);
+        }
+
+        .premium-card .card-highlight {
+            font-size: 0.9rem; 
+            font-weight: 700; 
+            color: var(--brand-green-cta); 
+            line-height: 1.45;
+        }
+
+        .premium-card .card-description {
+            font-size: 0.88rem; 
+            color: var(--text-muted); 
+            line-height: 1.6;
+        }
+
+        /* INTRANET / TECNOLOGÍA APLICADA */
+        .tech-intranet-section {
+            max-width: 1200px;
+            margin: 60px auto 80px;
+            padding: 0 5%;
+        }
+
+        .tech-split-header {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+            margin-bottom: 40px;
+            align-items: start;
+        }
+
+        .tech-title-area .tech-pre {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--brand-green-cta);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .tech-title-area h2 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--brand-dark);
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        .tech-desc-area p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .btn-tech-action {
+            background-color: var(--brand-green-cta);
+            color: white;
+            padding: 10px 22px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(22, 101, 52, 0.15);
+            transition: all 0.2s ease;
+        }
+
+        .btn-tech-action:hover {
+            background-color: var(--brand-dark);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        /* --- 4. ESTILOS DEL PIE DE PÁGINA (FOOTER) CORREGIDOS --- */
+        footer {
+            background-color: var(--footer-bg);
+            padding: 60px 5% 40px;
+            margin-top: 60px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        /* Columna 1: Enlaces */
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--brand-green-cta);
+        }
+
+        /* Columna 2: Logo e Ir a Centro de Cotización */
+        .footer-logo-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            text-align: center;
+        }
+
+        .footer-logo-center img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+        }
+
+        .footer-logo-center a {
+            color: var(--brand-green-cta);
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+
+        .footer-logo-center a:hover {
+            transform: translateX(3px);
+        }
+
+        /* Columna 3: Redes Sociales y Créditos */
+        .footer-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            text-align: right;
+            gap: 16px;
+        }
+
+        .social-icon-linkedin {
+            background-color: #000;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: opacity 0.2s ease;
+        }
+
+        .social-icon-linkedin:hover {
+            opacity: 0.85;
+        }
+
+        .footer-credits {
+            font-size: 0.85rem;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .footer-credits strong {
+            color: #1e293b;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        /* RESPONSIVO SEGURO Y COMPLETO */
+        @media (max-width: 992px) {
+            .menu-links { display: none; }
+            .split-intro-section { grid-template-columns: 1fr; gap: 40px; }
+            .split-main-img { height: 320px; }
+            .floating-badge-card { position: relative; bottom: 0; right: 0; margin: -30px auto 0 20px; }
+            .tech-split-header { grid-template-columns: 1fr; gap: 16px; }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 32px;
+                text-align: center;
+            }
+            .footer-links {
+                align-items: center;
+            }
+            .footer-right {
+                align-items: center;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .services-premium-grid {
+                grid-template-columns: 1fr; 
+                gap: 20px;
+            }
+            .premium-card { padding: 20px; }
+            .card-img-container { height: 160px; }
+        }
+
+        @media (max-width: 576px) {
+            .b2b-hero-badge { font-size: 1.4rem; padding: 12px 20px; }
+            .split-action-row { flex-direction: column; align-items: flex-start; gap: 16px; }
+            .tech-title-area h2 { font-size: 1.9rem; }
+        }
+   /* MODAL RÁPIDO DE COTIZACIÓN WHATSAPP */
+.wa-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 13, 14, 0.72);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.wa-modal-backdrop.activo {
+    display: flex;
+}
+
+.wa-modal-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 460px;
+    border-radius: 20px;
+    padding: 32px;
+    position: relative;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+    animation: modalEntrada 0.22s ease-out;
+}
+
+@keyframes modalEntrada {
+    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.wa-modal-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    background: #f1f5f9;
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    color: #475569;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.wa-modal-close:hover {
+    background: #e2e8f0;
+    color: #0c0d0e;
+}
+
+.wa-modal-badge {
+    display: inline-block;
+    background: #dcfce7;
+    color: #156637;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+.wa-modal-card h3 {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #0c0d0e;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+}
+
+.wa-modal-sub {
+    font-size: 0.9rem;
+    color: #64748b;
+    line-height: 1.45;
+    margin-bottom: 22px;
+}
+
+.wa-field {
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.wa-field label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 6px;
+}
+
+.wa-field select,
+.wa-field input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    color: #0c0d0e;
+    background-color: #ffffff;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.wa-field select:focus,
+.wa-field input:focus {
+    border-color: #156637;
+}
+
+.wa-submit-btn {
+    width: 100%;
+    background-color: #16a34a;
+    color: #ffffff;
+    border: none;
+    padding: 15px 20px;
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 4px 14px rgba(22, 163, 74, 0.3);
+    transition: background-color 0.2s, transform 0.15s;
+}
+
+.wa-submit-btn:hover {
+    background-color: #15803d;
+    transform: translateY(-1px);
+}
+    </style>
+</head>
+<body>
+
+    <!-- MENÚ SUPERIOR PREMIUM -->
+    <nav>
+        <a href="index.html" class="logo-area">
+            <img src="logo-pallethub.png" alt="PalletHub Logo" class="logo-img">
+            <div>PalletHub</div>
+        </a>
+        <ul class="menu-links">
+            <li><a href="soluciones-b2b.html">Soluciones B2B</a></li>
+            <li><a href="circulo-proveedores.html">Círculo de proveedores</a></li>
+            <li><a href="tecnologia.html">Tecnología</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+           <li>
+    <button type="button" class="btn-cotizador" onclick="abrirModalWhatsApp()">
+        Cotizar por WhatsApp →
+    </button>
+</li>
+        </ul>
+    </nav>
+
+    <!-- BANNER PRINCIPAL (HERO B2B) -->
+    <section class="b2b-hero">
+        <div class="b2b-hero-badge">
+            Soluciones Corporativas
+        </div>
+    </section>
+
+    <!-- CUADRO: ARQUITECTURA SPLIT -->
+    <section class="split-intro-section">
+        <div class="split-content">
+            <span class="intro-tag">Suministro de tarimas sin dramas para plantas industriales, logística y manufactura.</span>
+            <h1>Un proveedor aliado para fabricantes, instaladores y contratistas logísticos.</h1>
+            <p class="main-paragraph">
+                Fabricamos y distribuimos tarimas de madera diseñadas para aguantar tu ritmo de carga y eliminar los quiebres de stock en planta. Entregamos a tiempo para que tu andén nunca se detenga.
+            </p>
+            <p class="sub-paragraph">
+                Respondemos a la demanda operativa de Jalisco con especificaciones exactas, madera certificada (NIMF-15) y calidad constante en cada lote. Sin vueltas, sin sorpresas en recepción y con disponibilidad real cuando la necesitas.
+            </p>
+            <div class="split-action-row">
+                <a href="https://pallethub.pipedrive.com/scheduler/jv494JSk/llamada-de-5-minutos" target="_blank" rel="noopener noreferrer" class="btn-split-cta">
+                <span>📅</span> Agendar una Cita Comercial
+            </a>
+                <div class="author-info">
+                    <span class="author-name">Equipo Operativo</span>
+                    <span class="author-title">PalletHub Corporativo</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="split-visual">
+            <div class="image-container-wrapper">
+                <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800" alt="Suministro Corporativo PalletHub" class="split-main-img">
+                <div class="floating-badge-card">
+                    <div class="stat-number">388</div>
+                    <p class="stat-text">Maniobras eficientes con control total sobre su volumen de carga diario.</p>
+                    <div class="stat-indicators">
+                        <span class="indicator-dot w-long"></span>
+                        <span class="indicator-dot w-short"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE SERVICIOS EN CONFIGURACIÓN BALANCIADA FIJA 2X2 -->
+    <section class="services-premium-section">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; flex-wrap: wrap; gap: 20px;">
+            <div>
+                <span style="color: var(--brand-green-light); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; display: inline-block;">Portafolio Corporativo</span>
+                <h2 style="font-size: 2.4rem; font-weight: 800; color: white; margin-top: 5px; letter-spacing: -1px;">Soluciones Logísticas a Gran Escala</h2>
+            </div>
+          <li>
+    <button type="button" class="btn-cotizador" onclick="abrirModalWhatsApp()">
+        Cotizar por WhatsApp →
+    </button>
+</li>
+            </a>
+        </div>
+
+        <div class="services-premium-grid">
+            
+            <!-- TARJETA 1 -->
+            <div class="premium-card">
+                <h3>Tarimas Nuevas con Tratamiento Térmico (NIMF-15)</h3>
+                <div class="card-img-container">
+                    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80" alt="Tarimas Nuevas">
+                    <div class="card-badge">🟢 Certificación NIMF-15</div>
+                </div>
+                <div>
+                    <p class="card-highlight">Cero rechazos en aduana: madera nueva, certificada y lista para exportar.</p>
+                    <p class="card-description">Fabricamos tarimas de madera a la medida exacta de tu operación (estándar 48×40, europeas o diseños especiales para carga pesada). Cada lote sale de planta con tratamiento térmico normado y la documentación legal en regla para que tus embarques pasen aduanas internacionales sin frenos ni penalizaciones.</p>
+                </div>
+            </div>
+
+            <!-- TARJETA 2 -->
+            <div class="premium-card">
+                <h3>Tarimas Recicladas de Alta Resistencia (Grado A y B)</h3>
+                <div class="card-img-container">
+                    <img src="https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=600&q=80" alt="Tarimas Seminuevas">
+                    <div class="card-badge">♻️ Calidad Reacondicionada Grado A y B</div>
+                </div>
+                <div>
+                    <p class="card-highlight">Mismo soporte que una tarima nueva, pero recortando tu costo por movimiento.</p>
+                    <p class="card-description">Optimiza tu presupuesto operativo sin arriesgar la carga en andén ni en racks. Seleccionamos y reacondicionamos tarimas de segundo uso bajo estándares estrictos: estructura firme, sin clavos expuestos y con capacidad de carga verificada. La solución ideal para distribución nacional y logística interna sin pagar el precio de la madera nueva.</p>
+                </div>
+            </div>
+
+            <!-- TARJETA 3 -->
+            <div class="premium-card">
+                <h3>Renta, Pooling y Mantenimiento de Tarimas Propias</h3>
+                <div class="card-img-container">
+                    <img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=600&q=80" alt="Renta de Pallets">
+                    <div class="card-badge">🔄 Renta y Reparación de Flota</div>
+                </div>
+                <div>
+                    <p class="card-highlight">Cero activos perdidos y cero madera rota estancada en tu patio.</p>
+                    <p class="card-description">Protege tu flujo de caja con dos esquemas diseñados para la operación real:
+
+Renta y Pooling: Administramos tu flujo de tarimas para que pagues solo por lo que está en tránsito, eliminando la compra de activos que nunca regresan.
+
+Mantenimiento de Flota Propia: Nos hacemos cargo de la logística inversa de tus tarimas dañadas. Las recogemos directamente en tu planta, las restauramos a su especificación de carga original y te las entregamos de regreso operativas en tu andén.</p>
+                </div>
+            </div>
+
+            <!-- TARJETA 4 -->
+            <div class="premium-card">
+                <h3>Recolección de Mermas y Limpieza Programada de Patios</h3>
+                <div class="card-img-container">
+                    <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=600&q=80" alt="Manejo Ambiental">
+                    <div class="card-badge" style="border-left: 4px solid #4ade80;">🚛 Gestión Operativa de Residuos de Madera</div>
+                </div>
+                <div>
+                    <p class="card-highlight">Despeja tu patio de maniobras: retiros programados, cero acumulación y valorización de merma.</p>
+                    <p class="card-description">Evita saturación en andenes, riesgos de incendio y observaciones en auditorías. A través de alianzas estratégicas con nuestro Círculo de Proveedores, garantizamos la limpieza sistemática de tu patio mediante retiros continuos de tarimas rotas, pedacería y merma de madera. Liberamos espacio operativo en tu planta con manifiestos de disposición final en regla y trazabilidad completa.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE TECNOLOGÍA APLICADA / INTRANET PARA COMPRADORES -->
+    <section class="tech-intranet-section" id="tecnologia-intranet">
+        <div class="tech-split-header">
+            <div class="tech-title-area">
+                <span class="tech-pre">Portal de Compras Inteligente</span>
+                <h2>Las herramientas que su departamento realmente necesita</h2>
+            </div>
+            <div class="tech-desc-area">
+                <p>La plataforma corporativa de PalletHub otorga control analítico absoluto a los compradores. Monitoree de extremo a extremo el ciclo de sus tarimas, descargue documentación oficial de manera automatizada y optimice sus flujos desde una sola intranet dedicada.</p>
+                <a href="#tecnologia-intranet" class="btn-tech-action">Conocer Intranet Corporativa</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA (FOOTER) -->
+    <footer>
+        <div class="footer-container">
+            <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="soluciones-b2b.html">Soluciones B2B</a></li>
+                <li><a href="circulo-proveedores.html">Círculo de proveedores</a></li>
+                <li><a href="tecnologia.html">Tecnología</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="madera-para-construccion.html">Madera para construcción</a></li>
+                <li><a href="https://pallethub.enriquevg.com/intranet.php" target="_blank" rel="noopener noreferrer">Intranet</a></li>
+            </ul>
+
+            <div class="footer-logo-center">
+                <img src="logo-pallethub.png" alt="PalletHub Logo">
+                <a href="javascript:void(0)" onclick="abrirModalWhatsApp()">Cotizar por WhatsApp →</a>
+            </div>
+
+            <div class="footer-right">
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon-linkedin" aria-label="LinkedIn">in</a>
+                <div class="footer-credits">
+                    &copy; 2026 PalletHub.<br>Todos los derechos reservados.
+                </div>
+            </div>
+        </div>
+    </footer>
+<!-- MODAL RÁPIDO WHATSAPP -->
+<div id="modalCotizarWA" class="wa-modal-backdrop" onclick="cerrarModalFondo(event)">
+    <div class="wa-modal-card">
+        <button type="button" class="wa-modal-close" onclick="cerrarModalWhatsApp()" aria-label="Cerrar">×</button>
+        <span class="wa-modal-badge">Respuesta Inmediata</span>
+        <h3>Cotización Express</h3>
+        <p class="wa-modal-sub">Completa estos 3 datos para enviarte disponibilidad y precio directo a tu WhatsApp.</p>
+
+        <form onsubmit="enviarCotizacionWhatsApp(event)">
+            <div class="wa-field">
+                <label for="waTipoTarima">1. Tipo de tarima o madera *</label>
+                <select id="waTipoTarima" required>
+                    <option value="" disabled selected>Selecciona una opción...</option>
+                    <option value="Tarima Nueva Estándar (48x40)">Tarima Nueva Estándar (48×40)</option>
+                    <option value="Tarima Nueva con Tratamiento NIMF-15 (HT)">Tarima Nueva con Tratamiento NIMF-15 (HT)</option>
+                    <option value="Tarima Reciclada Grado A / B">Tarima Reciclada Grado A / B</option>
+                    <option value="Tarima a la Medida / Especial">Tarima a la Medida / Especial</option>
+                    <option value="Madera para Construcción (Tabla, Polín, Viga)">Madera para Construcción (Tabla, Polín, Viga)</option>
+                    <option value="Renta, Pooling o Recolección de Merma">Renta, Pooling o Recolección de Merma</option>
+                </select>
+            </div>
+
+            <div class="wa-field">
+                <label for="waVolumen">2. Volumen mensual estimado *</label>
+                <select id="waVolumen" required>
+                    <option value="" disabled selected>Selecciona cantidad aproximada...</option>
+                    <option value="Menos de 300 piezas / mes">Menos de 300 piezas / mes</option>
+                    <option value="300 a 1,000 piezas / mes">300 a 1,000 piezas / mes</option>
+                    <option value="1,000 a 5,000 piezas / mes">1,000 a 5,000 piezas / mes</option>
+                    <option value="Más de 5,000 piezas / mes">Más de 5,000 piezas / mes</option>
+                    <option value="Pedido único / Por proyecto">Pedido único / Por proyecto</option>
+                </select>
+            </div>
+
+            <div class="wa-field">
+                <label for="waZona">3. Zona o Parque Industrial de entrega *</label>
+                <input type="text" id="waZona" placeholder="Ej. El Salto, Zapopan Norte, Tlajomulco..." required>
+            </div>
+
+            <button type="submit" class="wa-submit-btn">
+                Enviar solicitud por WhatsApp →
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function abrirModalWhatsApp() {
+        const menuToggle = document.getElementById('menu-toggle');
+        if (menuToggle) {
+            menuToggle.checked = false;
+        }
+        const modal = document.getElementById('modalCotizarWA');
+        if (modal) {
+            modal.classList.add('activo');
+        }
+    }
+
+    function cerrarModalWhatsApp() {
+        const modal = document.getElementById('modalCotizarWA');
+        if (modal) {
+            modal.classList.remove('activo');
+        }
+    }
+
+    function cerrarModalFondo(e) {
+        if (e.target.id === 'modalCotizarWA') {
+            cerrarModalWhatsApp();
+        }
+    }
+
+    function enviarCotizacionWhatsApp(e) {
+        e.preventDefault();
+        
+        const telefono = "523350185490";
+        const tipo = document.getElementById('waTipoTarima').value;
+        const volumen = document.getElementById('waVolumen').value;
+        const zona = document.getElementById('waZona').value.trim();
+
+        const mensaje = `Hola equipo de *PalletHub*, me gustaría solicitar una cotización:\n\n` +
+                        `• *Requerimiento:* ${tipo}\n` +
+                        `• *Volumen:* ${volumen}\n` +
+                        `• *Zona / Parque Industrial:* ${zona}\n\n` +
+                        `Quedo atento a su disponibilidad y precios.`;
+
+        const urlWhatsApp = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+        
+        window.open(urlWhatsApp, '_blank');
+        cerrarModalWhatsApp();
+    }
+</script>
+<script src="menu-movil.js"></script>
+</body>
+</html>
